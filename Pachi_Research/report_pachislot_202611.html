@@ -1,0 +1,551 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>柏青斯洛機種比較報告（2026/11・截至11/26）</title>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif; background: #f8f9fa; color: #2d3748; min-height: 100vh; scroll-behavior: smooth; }
+.toolbar { position: sticky; top: 0; z-index: 100; background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 12px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.toolbar h1 { font-size: 16px; color: #e53e3e; white-space: nowrap; }
+.toolbar a { background: #edf2f7; color: #2d3748; border: 1px solid #cbd5e0; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; text-decoration: none; }
+.toolbar a:hover { background: #e2e8f0; border-color: #e53e3e; color: #e53e3e; }
+.toolbar button { background: #edf2f7; color: #2d3748; border: 1px solid #cbd5e0; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.toolbar button:hover { background: #e2e8f0; border-color: #e53e3e; color: #e53e3e; }
+.layout { display: flex; max-width: 1200px; margin: 0 auto; }
+.toc { position: sticky; top: 70px; align-self: flex-start; width: 240px; min-width: 240px; max-height: calc(100vh - 80px); overflow-y: auto; padding: 20px 12px; border-right: 1px solid #e2e8f0; background: #fff; }
+.toc h3 { font-size: 13px; color: #e53e3e; margin-bottom: 12px; letter-spacing: 0.5px; }
+.toc a { display: block; padding: 5px 8px; margin: 2px 0; font-size: 12px; color: #4a5568; text-decoration: none; border-radius: 4px; line-height: 1.4; }
+.toc a:hover { background: #edf2f7; color: #e53e3e; }
+.toc a.toc-h1 { font-weight: 700; font-size: 13px; margin-top: 8px; }
+.toc a.toc-h2 { padding-left: 16px; }
+.toc a.toc-h3 { padding-left: 28px; font-size: 11px; color: #718096; }
+.content { flex: 1; padding: 32px 40px 80px; min-width: 0; }
+.content h1 { font-size: 28px; color: #1a202c; border-bottom: 2px solid #e53e3e; padding-bottom: 12px; margin: 32px 0 20px; }
+.content h2 { font-size: 22px; color: #e53e3e; margin: 28px 0 16px; padding-left: 12px; border-left: 4px solid #e53e3e; }
+.content h3 { font-size: 18px; color: #2d3748; margin: 20px 0 12px; }
+.content h4, .content h5 { font-size: 15px; color: #4a5568; margin: 16px 0 8px; }
+.content p { line-height: 1.8; margin: 10px 0; color: #4a5568; }
+.content ul, .content ol { padding-left: 24px; margin: 10px 0; }
+.content li { line-height: 1.8; margin: 4px 0; }
+.content blockquote { border-left: 4px solid #e53e3e; background: #fff5f5; padding: 12px 20px; margin: 16px 0; border-radius: 0 8px 8px 0; color: #4a5568; }
+.content table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+.content th { background: #edf2f7; color: #e53e3e; padding: 10px 14px; text-align: left; border: 1px solid #e2e8f0; white-space: nowrap; }
+.content td { padding: 9px 14px; border: 1px solid #e2e8f0; vertical-align: top; }
+.content tr:nth-child(even) { background: #f7fafc; }
+.content tr:hover { background: #edf2f7; }
+.content code { background: #edf2f7; padding: 2px 6px; border-radius: 4px; font-size: 13px; color: #e53e3e; }
+.content pre { background: #1a202c; padding: 16px; border-radius: 8px; overflow-x: auto; margin: 12px 0; }
+.content pre code { background: none; padding: 0; color: #e2e8f0; }
+.content hr { border: none; border-top: 1px solid #e2e8f0; margin: 32px 0; }
+.content a { color: #e53e3e; text-decoration: none; }
+.content a:hover { text-decoration: underline; }
+.content strong { color: #1a202c; }
+.content img { max-width: 100%; height: auto; border-radius: 8px; margin: 12px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: block; cursor: zoom-in; }
+.content img:hover { transform: scale(1.01); }
+.img-error { background: #fed7d7; color: #c53030; padding: 8px 12px; border-radius: 4px; font-size: 12px; margin: 8px 0; display: inline-block; }
+.lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 9999; align-items: center; justify-content: center; cursor: zoom-out; }
+.lightbox.active { display: flex; }
+.lightbox img { max-width: 92%; max-height: 92%; border-radius: 8px; }
+.btn-top { position: fixed; bottom: 24px; right: 24px; background: #e53e3e; color: #fff; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 18px; cursor: pointer; opacity: 0; transition: opacity 0.3s; box-shadow: 0 2px 8px rgba(229,62,62,0.3); z-index: 50; }
+.btn-top.visible { opacity: 1; }
+.btn-top:hover { background: #c53030; }
+/* Slot/Fish analysis styling */
+.slot-analysis { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 16px 20px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.fish-analysis { background: #ecfdf5; border-left: 4px solid #10b981; padding: 16px 20px; margin: 16px 0; border-radius: 0 8px 8px 0; }
+.example-block { border: 1px dashed #cbd5e0; background: #f7fafc; padding: 12px 16px; margin: 8px 0; border-radius: 6px; font-size: 13px; line-height: 1.7; }
+@media (max-width: 900px) { .toc { display: none !important; } .content { padding: 16px; } .toolbar { padding: 10px 16px; } .content table { font-size: 12px; } .content th, .content td { padding: 6px 8px; } }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <h1>&#x1F4C4; 柏青斯洛機種比較報告（2026/11・截至11/26）</h1>
+  <a href="../index.html">&#x2190; 報告一覽</a>
+  <button id="btn-toc">&#x1F4D1; 目次</button>
+</div>
+<div class="layout">
+  <nav class="toc active" id="toc"></nav>
+  <div class="content" id="content"></div>
+</div>
+<div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt="enlarged"></div>
+<button class="btn-top" id="btn-top" title="回到頂部">&#x2191;</button>
+<script type="text/markdown" id="report-md">
+# 柏青斯洛機種比較報告（2026年11月・截至11/26）
+
+> 資料擷取與編修日期：2026/11/26（台灣日期）；本報告為11月截至11/26的快照，並非11月全月結算。
+> 人氣來自DMM網站關注榜；勝率來自App使用者登錄，皆非全日本銷售、稼動或個人未來獲利機率。尚未取得可核實的11月完整月間稼動資料，不沿用10月榜單充作11月數字。
+> 原機規格、作者設計解讀與轉用提案分開列示。轉用數值均非原機規格，尚未校準、未做配獎模擬或實玩驗證；各項提案分開示範，合併時需另配整體回報。
+> 本期原機查閱基本表及新機圖表；重複機種的玩法沿用歷月構想，補齊本期規格，並保留完整分析連結。
+
+## 1. 11月人氣排名與關注度
+
+### 11/26 DMM 人氣 TOP4
+
+| 排名 | 機種 | 製造商 | 導入日 | DMM ID | 本期處理 |
+|---|---|---|---|---|---|
+| 1 | Ｌパチスロ ゴジラ対エヴァンゲリオン ２ | ビスティ | 2026/11/02 | 5119 | 新增完整分析 |
+| 2 | L 東京喰種 | スパイキー | 2025/02/03 | 4742 | 沿用4月玩法並補齊規格 |
+| 3 | スマスロ リコリス・リコイル | サミー | 2026/09/07 | 5033 | 沿用9月玩法並補齊規格 |
+| 4 | スロット ソードアート・オンラインⅡ | パオン・ディーピー | 2026/06/08 | 5025 | 沿用6月玩法並補齊規格 |
+
+來源：[DMM パチスロ人氣榜](https://p-town.dmm.com/machines/popularity/slot)，11/26擷取，照原榜前四順序。第4為6月SAOⅡ，並非11月京楽的SAO GGO；機種ID、規格與圖片分開處理。
+
+### 11/26 DMM App 勝率快照（全國）
+
+| 排名 | 機種 | 平台勝率 |
+|---|---|---:|
+| 1 | L牙狼 闇を照らす者 | 43% |
+| 2 | Lパチスロうみねこのなく頃に2 | 40% |
+| 3 | A-SLOT+ ディスクアップ ULTRAREMIX | 39% |
+| 並列4 | スマスロパリピ孔明 | 38% |
+| 並列4 | ドラゴンハナハナ～閃光～ | 38% |
+| 並列4 | スマスロ北斗の拳 | 38% |
+
+來源：[DMM App 勝率榜](https://p-town.dmm.com/rankings/machines/slot?prefecture=)。保留本次頁面同名次與順序；每30分鐘更新，未列此榜樣本數與統計期間。勝率不是機械割，也不是11月全月或個人未來獲利機率；不同平台資料不串成趨勢。
+
+### 本期觀察
+
+新機哥吉拉對EVA 2居首，其餘三台分別從2月、9月、6月導入。設計上可比較「多關放大」、「覺醒狀態」、「短獎包循環」及「位置命中／任務進度」。關注榜只能反映本次網站關注，不能用來宣稱哪種玩法保證長期人氣。
+
+## 2. 四台主要機種規格比較
+
+| 項目 | ゴジラ対エヴァンゲリオン2 | 東京喰種 | リコリス・リコイル | SAOⅡ |
+|---|---|---|---|---|
+| 機械割 | 97.7%～114.9% | 97.5%～114.9% | 97.9%～114.6% | 97.6%～114.9% |
+| 主要管理 | AT初始50G以上；上乘G數 | 差枚數管理AT | ラッシュ→Bonus→再挑戰 | AT遊戲數；サークル位置與任務 |
+| 純增 | 通常與上位AT均約5.2枚/G | AT約4.0枚/G | Bonus約8.4枚/G（沿用歷月紀錄） | 通常AT約3.6、上位約7.2枚/G |
+| 升級重點 | 索敵→impact→震擊→該份上乘×10 | 對決→BITES／有馬上乘 | Bonus集點MAX→上位CZ→上位 | sniper成功累積與デス・ガン挑戰 |
+| 延續／回補 | Bonus後挑戰；AT後50G引回區 | 對決與差枚加算 | 獎包後再開挑戰 | 成功次數與上位機會 |
+
+來源：[哥吉拉對EVA2](https://p-town.dmm.com/machines/5119)、[東京喰種](https://p-town.dmm.com/machines/4742)、[リコリス](https://p-town.dmm.com/machines/5033)、[SAOⅡ](https://p-town.dmm.com/machines/5025)。11/26查閱基本表與流程文字；リコリス的8.4純增沿用歷月，不擴稱為通常遊戲速度。機械割是原機設定表指標，不是轉用提案已配好的RTP。
+
+**比較解讀：** 哥吉拉對EVA 2上位AT的差別在上乘性能，不能寫成純增由5.2再提高；東京喰種的爆發來自狀態與上乘；リコリス要先累積取得挑戰資格，並非點滿保證上位；SAOⅡ則把焦點放到圈位與階段任務，不必等同於單一高倍率抽獎。
+
+## 3. 各機種賣點・中心思想・遊戲設計分析
+
+### ① Ｌパチスロ ゴジラ対エヴァンゲリオン ２（ビスティ）
+
+![ゴジラ対エヴァンゲリオン2 筐体](pachislot/images/15_gojieva2/cabinet.webp)
+![ゴジラ対エヴァンゲリオン2 遊戲流程](pachislot/images/15_gojieva2/game_flow.jpg)
+![ゴジラ対エヴァンゲリオン2 設定別機率表](pachislot/images/15_gojieva2/hit_rate.jpg)
+
+**賣點與好玩之處：**
+通常經成立役、CZ與Bonus朝AT前進；設定1～6的Bonus為1/234.2～1/195.0、AT為1/460.5～1/355.5，這是初當口徑。CZ集結バトル9G+α、成功期待約50%；EVA與哥吉拉Bonus平均各約73枚，但後續AT期待約41%與64%，挑戰至少3G與5G。兩個百分比是各型Bonus的AT期待，不是型別出現比例。AT純增約5.2枚/G、初始50G以上（初始區可決定50～600G）。AT中以怪獸索敵約52%→impact約44%→震擊約43%的分關挑戰追上乘×10，另有直行路徑，不能把三數直接相乘稱整機大獎率。震擊連鎖可另加一份×10上乘，如10G→100G＋100G，不是100G再乘10。上位CZ4G期待約66%，AT後另有50G引回區。
+
+**中心思想：**
+設計解讀：先有可保留的基礎回饋，再讓玩家追逐有限次的放大；Bonus附帶的不同挑戰長度，也能讓同額小獎產生不同後續期待。G侵食的5G內小役變異則改變當前機會，不代表永遠進入高配獎。
+
+**套用至其他遊戲的可能性：**
+動作遊戲可用既得道具升級、RPG可用保留底獎的關卡挑戰；失敗保留什麼、倍率套在哪一份獎勵都要清楚。
+
+來源：[DMM 機種資料](https://p-town.dmm.com/machines/5119)；基本表查閱日期2026/11/26。
+
+**Slot Game 轉用分析：**
+
+- **保留基礎加轉的三關放大**
+  先確定一份加轉獎，再挑戰三關；全過後把這一份放大，任一關失敗也保留基礎加轉。不同倍率以同一份基礎為準，不把已放大的結果再連乘。
+
+  **舉例：** 先拿到2轉，三關全過後變20轉；若只過前兩關就失敗，仍拿2轉。畫面顯示的是「2→20」，不是2轉之外再加20轉。
+
+- **兩種 Bonus 對應不同挑戰長度**
+  小Bonus都先給固定獎，但一種附3次挑戰、另一種附5次挑戰；成功進入固定長度的獎勵區。多次數增加的是突破機會，並非直接提高單轉獎額。
+
+  **舉例：** 玩家拿到5倍與5次挑戰，第4次成功後進入10轉Free Spin；若5次都失敗，只保留5倍。
+
+**機率設計要點套用：**
+
+以下為轉用示範，非原機規格，尚未校準；各玩法分開示例，不預設全部疊加。所有倍數以本次入口的單次投注為基準，活動分另列，不等同現金。
+
+**保留基礎加轉的三關放大**
+
+規格與機率：每次進入本加碼事件先保留2轉，再依序各判一次：第一關50%成功／50%失敗，第二關40%／60%，第三關40%／60%。全過把2轉改20轉；任一失敗立即結算2轉。最多挑戰一次，不回抽前關。之後只執行拿到的2或20轉，每轉80%無獎、20%得5倍，不再收集或加轉。
+
+**例子：** 三關全過後給20轉，若其中4轉中5倍，總得20倍。三關比例是示範條件機率，不能寫成原機全過率。
+
+**兩種 Bonus 對應不同挑戰長度**
+
+規格與機率：活動觸發後60%給A型、40%給B型，兩型均先給5倍；A型3次、B型5次，每次20%突破、80%失敗，第一次成功即停判並進10轉Free Spin。全敗則退出。Free Spin每轉75%無獎、20%得2倍、5%得10倍；固定10轉、無重設。60／40是新提案的型別分配，原機約41／64%是各Bonus的AT期待度，兩者不可互換。
+
+**例子：** A型三次全敗保留5倍；B型第4次成功就不再抽第5次，改開固定10轉，不另送第二份入口獎。
+
+**Fish Game 轉用分析：**
+
+- **保留寶箱的三關升級**
+  先獲得一只基本箱，再挑戰三關加碼；失敗只停止升級，不收回已獲寶箱。成功放大的是同一箱的面額。
+
+  **舉例：** 先拿到10倍箱，三關全過升為100倍箱；若第二關失敗，仍領10倍。箱子從10改100，不再把100乘10。
+
+- **小獎後的 Boss 挑戰券**
+  捕獲活動魚先發小獎，再給短或長的Boss免費挑戰；玩家知道小獎已入袋，Boss是否捕獲另外判定。
+
+  **舉例：** 捕獲活動魚拿2倍，另得5發Boss券。第3發捕獲Boss拿50倍，結算共52倍，剩下2發券收回。
+
+**機率設計要點套用：**
+
+以下為轉用示範，非原機規格，尚未校準；各玩法分開示例，不預設全部疊加。所有倍數以本次入口的單次投注為基準，活動分另列，不等同現金。
+
+**保留寶箱的三關升級**
+
+規格與機率：以「已取得基本箱」為起點，保留10倍；三關各一次依序50%成功／50%失敗、40%／60%、40%／60%。全過將箱改100倍，任一失敗領原10倍並結束。三次判定自動揭曉，不扣彈、不重試、不增加捕獲次數，整場只處理一箱。
+
+**例子：** 第一關成功、第二關失敗，結算10倍；全過則只結算100倍，不是110倍，也沒有下一次1000倍。
+
+**小獎後的 Boss 挑戰券**
+
+規格與機率：活動起始免費20秒／20發，每次有效命中10%捕獲活動魚、90%未捕獲；首次捕獲給2倍，另以60%給3發Boss券、40%給5發。Boss券階段最多10秒，每次有效命中20%捕獲得50倍、80%未捕獲；未命中仍耗券，成功即結束。券用完或逾時失敗只保留2倍，所有活動彈與券結束收回。
+
+**例子：** 5發券的第3發捕獲，總得52倍；若5發全未捕獲，最後只有2倍，不能再拿原20發來補打Boss。
+
+
+---
+
+### ② L 東京喰種（スパイキー）
+
+![東京喰種 筐体](pachislot/images/04_tokyo_ghoul/cabinet.jpg)
+
+**賣點與好玩之處：**
+差枚數管理AT純增約4.0枚/G，透過喰種對決、BITES及有馬貴将ジャッジメント追求加算；有馬上乘標示300～2000枚。對決成功與獎額是不同環節，主角覺醒的演出可幫助玩家辨認正在使用哪一套狀態規格。
+
+**中心思想：**
+設計解讀：把進度累積變成短時強化狀態，強化結束回普通；強化影響之後的結果，不追溯已結算的獎。
+
+**套用至其他遊戲的可能性：**
+可轉用角色變身、技能充能與短時穿透；為強化期設定明確秒數、次數與結束狀態。
+
+來源：[DMM 機種資料](https://p-town.dmm.com/machines/4742)；基本表查閱日期2026/11/26。
+
+[查看歷月完整分析](report_pachislot_202604.html#L東京喰種)。本期保留原玩法與舉例，補齊可直接閱讀的規格；歷月敘事情境屬設計構想，並非實測結果。
+
+**Slot Game 轉用分析：**
+
+- **狀態變化型 Feature（覺醒系統）**
+  通常時→AT的「覺醒」過程，可轉化為 Slot 的「Character Transformation Feature」：Base Game 中主角以人類形態出現，Wild 只有普通功能。但當累積一定次數的中獎後，主角「覺醒」變為喰種形態 — 此時 Wild 變成 Expanding Wild（擴張填滿整列），且帶有 ×2 倍率。覺醒狀態持續數轉後會回歸普通。
+
+  **舉例：** 玩家打了20轉都是小獎，畫面左邊的「覺醒計量表」逐漸填滿。第21轉計量表滿了 — 主角金木研的眼睛變紅，頭髮變白（覺醒動畫），接下來5轉中所有出現的 Wild 都會擴張成整列且附帶倍率。玩家心想「趁覺醒狀態趕快多中幾次！」
+
+**機率設計要點套用：**
+
+以下為轉用示範，非原機規格，尚未校準；各玩法分開示例，不預設全部疊加。
+
+**狀態變化型 Feature（覺醒系統）**
+
+規格與機率：普通轉20%得2倍並加1計數、80%無獎；10次中獎後覺醒5轉，覺醒期間不收集。覺醒每轉20%出強化Wild（擴張整列、基獎5倍再×2＝10倍）、16%得2倍、64%無獎，結束回普通並清計數。單場最多100個普通轉＋一次5轉覺醒，未集滿即清空。舊情境的第21轉僅為敘事，本例以第10次中獎為門檻。
+
+**例子：** 第10次中獎後，接下來5轉用強化Wild；不是倒過來加倍前面10次獎金。
+
+**Fish Game 轉用分析：**
+
+- **喰種型態切換的砲台變身**
+  「人類→喰種」的雙面性概念，可轉化為捕魚機的「砲台變身系統」：正常狀態下是普通砲台，但持續打魚累積「RC細胞能量」（畫面上顯示赫子形狀的能量條），滿了之後砲台自動變身為「喰種砲台」— 外觀改變、射擊音效改變、子彈變成赫子形狀，而且威力 ×3、附帶穿透效果（一發可打穿多隻魚）。變身持續15秒後自動回歸。
+
+  **舉例：** 玩家普通地打著魚，能量條到了80%...90%...滿了！砲台瞬間變形，發出紅色光芒，接下來射出的每一發都是紅色赫子彈，穿過一隻 ×5 的魚後繼續飛行又打中後面 ×10 的魚。15秒結束前玩家瘋狂射擊想多賺一點 — 這就是「覺醒」帶來的爆發體驗。
+
+**機率設計要點套用：**
+
+以下為轉用示範，非原機規格，尚未校準；各玩法分開示例，不預設全部疊加。
+
+**喰種型態切換的砲台變身**
+
+規格與機率：單場免費60秒、120發，每發80%有效命中、20%無傷，照耗1發；普通每發1傷，魚HP3、捕獲給5分與10能量。100能量必變身15秒，每發3傷、最多穿透2隻；只變身一次，期間及結束後不再集能量。時間或彈先耗盡即結束，清空能量與剩彈。原情境有不同魚獎額，本例統一5分。
+
+**例子：** 滿格後變身15秒，時間到回普通；沒有再抽一次是否維持。
+
+---
+
+### ③ スマスロ リコリス・リコイル（サミー）
+
+![リコリス・リコイル 筐体](pachislot/images/10_lycoris_recoil/cabinet.jpg)
+
+**賣點與好玩之處：**
+主循環為CZ→ラッシュ→Bonus，Bonus中集點至MAX取得上位CZ資格，還要成功才進上位ラッシュ。短Bonus可以成為一段回饋，再接續下一次挑戰；「資格」、「通過」、「高配獎」需分別表達。
+
+**中心思想：**
+設計解讀：先用短獎包提供回饋，再把每包的進度導向一次升級挑戰；集點保證的是挑戰資格，不能把它寫成保證上位。
+
+**套用至其他遊戲的可能性：**
+可轉用短任務鏈、雙角色模式與商店資源兌換；兌換成功與抽選升級要清楚分開。
+
+來源：[DMM 機種資料](https://p-town.dmm.com/machines/5033)；基本表查閱日期2026/11/26。
+
+[查看歷月完整分析](report_pachislot_202609.html#リコリス)。本期保留原玩法與舉例，補齊可直接閱讀的規格；歷月敘事情境屬設計構想，並非實測結果。
+
+**Slot Game 轉用分析：**
+
+- **疑似ボーナス連打系統（Pseudo Bonus Chain）**
+  對應「リコリスラッシュ」的疑似ボーナス連打設計：Free Spin 中觸發ボーナス後獲得固定枚數（100/200/300枚等），ボーナス結束後有約75%機率繼續 Free Spin。這種「獲得獎金→繼續挑戰」的循環讓每次ボーナス都是新的起點，而非終點。純增8.4枚對應的高速派彩讓整體節奏非常爽快。
+
+  **舉例：** 觸發「リコリスラッシュ」進入 20G 的ボーナス高確狀態。第5G觸發「リコリスボーナス」——獲得 100 枚！ボーナス結束後「繼續判定...成功！」進入「リコリスラッシュ50」。第12G再次觸發「リコリスボーナスW」——獲得 200 枚！如此連打直到繼續判定失敗。每次ボーナス的瞬間派彩和「下一次還能繼續嗎？」的緊張感構成獨特魅力。
+
+- **雙層ラッシュ系統（Dual Rush Tier）**
+  對應「通常ラッシュ→上位ラッシュ」的層級設計：Free Spin 中累積 1000pt 後可挑戰「上位CZ」，成功率約70%。成功後進入「上位ラッシュ」——繼續率更高、ボーナス必定是高配版。這種「累積→挑戰→升級」的流程讓玩家在通常ラッシュ時就有「升級期待」。
+
+  **舉例：** 通常ラッシュ中持續累積 pt...800pt...900pt...「1000pt達成！」進入「リコイル オブ リコリス」（上位CZ）。10G的挑戰開始——第3G出現レア役！「成功期待度アップ！」...最終G——「上位ラッシュ突入！」畫面轉為金色，接下來的ボーナス全部是高配版，繼續率也提升。那種「升級成功！」的達成感正是本機的醍醐味。
+
+**機率設計要點套用：**
+
+以下為轉用示範，非原機規格，尚未校準；各玩法分開示例，不預設全部疊加。
+
+**疑似ボーナス連打系統（Pseudo Bonus Chain）**
+
+規格與機率：每段20轉，每轉10%中獎包；成功時60%100分、30%200分、10%300分，隨即結束本段，75%開下一段、25%結算；20轉皆未中也結束。每活動最多5段（最多100轉），第5段結束直接結算，不再抽續行；未中獎90%扣1轉，20轉耗盡無包也退出。100／200／300為本活動示範分，不是原機Bonus振分或純增換算。
+
+**例子：** 本段得200分後續行成功，再開20轉；不把200分當成進下一段的機率。
+
+**雙層ラッシュ系統（Dual Rush Tier）**
+
+規格與機率：從0pt開始、最多30段；每段20轉，每轉10%中包、90%無包，20轉無包即結束。普通中包以60%給100分、30%200分、10%300分，加100pt後75%續段、25%結算。滿1000pt先抽70%升級、30%維持普通，兩者都清點；本段再用目前層級抽續行。上位包額200／300分各50%、續段85%／結算15%。第30段強制結算，活動結束清點。這些是轉用示例，非原機上位CZ率。
+
+**例子：** 已900pt再中一包就能挑戰；抽到30%失敗仍保留原獎，點數回0。
+
+**Fish Game 轉用分析：**
+
+- **雙人切換系統（Dual Agent Switch）**
+  對應「千束」和「たきな」的雙主角設定：玩家可在兩位リコリス之間切換，各有不同的砲台特性。千束模式是「直覺射擊」——自動瞄準最近的魚，射速快但傷害略低；たきな模式是「精密射擊」——手動瞄準，射速慢但傷害高且可穿透。根據場上情況切換角色是制勝關鍵。
+
+  **舉例：** 場上同時出現大量快速小魚和緩慢移動的大魚。切換至「千束模式」——砲台自動追蹤小魚，快速清場。小魚清完後切換至「たきな模式」——瞄準大魚弱點，2發高傷害彈藥擊殺。切換時有1秒冷卻時間，如何在適當時機切換考驗玩家判斷。
+
+- **喫茶リコリコ經營系統（Café LycoReco Management）**
+  對應原作「喫茶リコリコ」的設定：遊戲中設置「咖啡廳區域」，擊殺特定魚類可獲得「咖啡豆」。累積咖啡豆可兌換各種 Buff——「千束特調」：30秒射速 ×1.5；「たきな特調」：30秒傷害 ×1.5；「くるみ特調」：30秒自動瞄準輔助。這種「收集→兌換」的系統增加遊玩深度。
+
+  **舉例：** 擊殺「咖啡魚」獲得5顆咖啡豆，累積至30顆後可在「喫茶リコリコ」兌換 Buff。選擇「千束特調」——接下來30秒射速提升50%，適合清理小魚潮。或選擇「くるみ特調」——啟動自動瞄準輔助，適合新手玩家。不同的選擇對應不同的遊玩風格。
+
+**機率設計要點套用：**
+
+以下為轉用示範，非原機規格，尚未校準；各玩法分開示例，不預設全部疊加。
+
+**雙人切換系統（Dual Agent Switch）**
+
+規格與機率：千束每秒4發、每發1傷；たきな每秒2發、每發2傷且穿透；示例有效命中各80%，切換冷卻1秒，依血量歸零發獎。每場免費30秒、60資源，每發耗1，穿透最多2隻；80%有效命中／20%無傷。小魚HP2、獎5分，大魚HP4、獎10分，歸零只發一次。千束最多4發/秒、たきな最多2發/秒；時間或資源先到即停，不補打、不保留剩資源。此設定不代表兩模式整體回報等價。
+
+**例子：** たきな打到兩隻可各扣2血；切回千束不把同一發傷害再算一次。
+
+**喫茶リコリコ經營系統（Café LycoReco Management）**
+
+規格與機率：每隻咖啡魚有效命中20%捕獲，捕獲必給5豆；30豆可選一種30秒Buff，兌換必成功且扣30豆。每場免費60秒、100發，咖啡魚捕獲另給1活動分；未捕獲80%不給豆。兌換30豆時必選射速×1.5、傷害×1.5、自動瞄準其中一種，三者是玩家選擇而非抽選；場內最多兌換一次、Buff最多30秒且受總60秒限制。普通每秒最多2發、傷害1、有效命中80%；傷害Buff改1.5，自動瞄準示例有效命中90%。普通魚HP3、歸零給5分；咖啡魚獨立用20%捕獲，不套用傷害倍率。結束清空豆與剩彈，未兌換不折現。
+
+**例子：** 捕獲6隻咖啡魚集30豆，選射速×1.5必啟動；不用再抽能否獲得Buff。
+
+---
+
+### ④ スロット ソードアート・オンラインⅡ（パオン・ディーピー）
+
+![SAOⅡ 筐体](pachislot/images/08_sao2/cabinet.jpg)
+
+**賣點與好玩之處：**
+通常AT純增約3.6枚/G、上位約7.2枚/G。バレットサークル讓特定圈位上的成立結果取得恩惠；スナイパーチャンス成功累積朝上位CZ前進，亦可提前選擇デス・ガン挑戰。最多3次成功的路徑，不應簡化成原機任何情況都必須滿3次。
+
+**中心思想：**
+設計解讀：讓玩家同時看見本轉的特定位置與跨輪任務進度；兩者都必須對應實際結果，而非只用演出暗示提高機率。
+
+**套用至其他遊戲的可能性：**
+可轉用位置任務、射擊弱點與可保存進度；保存期限和達標後是取資格或直接給獎都要寫清楚。
+
+來源：[DMM 機種資料](https://p-town.dmm.com/machines/5025)；基本表查閱日期2026/11/26。
+
+[查看歷月完整分析](report_pachislot_202606.html#ソードアート)。本期保留原玩法與舉例，補齊可直接閱讀的規格；歷月敘事情境屬設計構想，並非實測結果。
+
+**Slot Game 轉用分析：**
+
+- **射擊判定框系統（Bullet Circle Slot）**
+  バレットサークルシステムの「リール上の特定位置に図柄が止まれば恩恵」概念，可直接轉化為 Slot 的創新機制：Spin 前，畫面上隨機出現1～6個「照準圈」覆蓋在轉輪的特定位置上。轉輪停止後，如果有任何符號剛好停在照準圈內，就觸發額外獎勵（一般符號 → 小獎金 / Wild 符號停入 → 大獎金或觸發 Feature）。照準圈的數量和位置每轉都變，創造出「這轉有6個照準圈覆蓋了大半畫面！超有機會！」的獨特期待感。
+
+  **舉例：** 本轉畫面上出現了4個紅色照準圈，分布在第2列上段、第3列中段、第4列下段、第5列中段。轉輪開始旋轉...停！第3列中段停了一個 Wild — 正好在照準圈內！「BULLET HIT! ×5 MULTIPLIER!」不只 Wild 本身的替代功能生效，還額外獲得 ×5 倍率加成。如果同一轉有多個符號命中照準圈，倍率還會疊加。玩家的視線從「看中獎線」變成「看照準圈」— 一個全新的視覺焦點。
+
+- **3段階任務進度條**
+  スナイパーチャンス3回クリア→デス・ガンバトル→上位AT 的結構，可轉化為 Slot 的「任務進度系統」：畫面上方有一條3格的進度條。每次成功完成 Bonus Round 中的特定任務（例如：Bonus 中出現3個以上 Wild），進度條 +1格。集滿3格後觸發「Boss Battle Feature」— 一個超高報酬的特殊 Bonus，成功則進入 Super Mode（對應上位AT）。進度條跨 Session 保存（退出遊戲再回來仍保留），創造長期目標感。
+
+  **舉例：** 玩家進入 Free Spin，任務顯示「本輪中出現3個以上 Scatter 即完成任務」。Free Spin 期間出現了4個 Scatter！「MISSION COMPLETE! [2/3]」進度條推進到第2格。下次再成功完成1個任務就能觸發 Boss Battle！玩家即使今天運氣不好，看到進度條 [2/3] 也會想「明天再來一定要觸發 Boss Battle」— 這就是跨 Session 進度條的留存力。
+
+**機率設計要點套用：**
+
+以下為轉用示範，非原機規格，尚未校準；各玩法分開示例，不預設全部疊加。
+
+**射擊判定框系統（Bullet Circle Slot）**
+
+規格與機率：每轉先以40%／30%／15%／8%／5%／2%選1～6個不同圈位；每圈位置的停入符號示例80%普通、10%高價、10%Wild，額外獎1／3／5倍相加。每次活動固定10轉、無加轉；每圈額外獎是直接加投注倍數，普通／高價／Wild互斥並合計100%。本例採上文1／3／5倍相加，不採舊敘事「整個盤面再×5」。一般盤面每轉另以80%無獎、20%得2倍結算；圈位停入結果須與畫面一致，不可同格生成矛盾符號。
+
+**例子：** 本轉兩圈，一圈普通一圈Wild，額外拿6倍；其餘普通盤面獎另外結算。
+
+**3段階任務進度條**
+
+規格與機率：每輪任務成功率示例30%，成功加1格跨Session保存；3格必開Boss判定，60%升Super，失敗進度清空。任務結果與盤面共同生成，不能相互矛盾。每輪固定10免費轉、末轉揭曉任務；30%成功盤面在第2／5／8轉各放1個Scatter、70%失敗盤面全輪不放Scatter，其餘轉均普通圖案且不派獎。每輪最多加1格，3格後一次60%得10轉Super、40%失敗清0；成功亦清格。Super每轉50%得5倍、50%無獎，10轉後回普通不累任務。任務進度最多跨3次登入保存、或30日先到即清空；原機可提前挑戰デス・ガン，3格門檻只是本提案選擇。
+
+**例子：** 已有2格，本輪完成任務必進Boss；若抽到40%失敗就回0格。
+
+**Fish Game 轉用分析：**
+
+- **照準圈瞄準系統**
+  バレットサークルの「特定位置判定」概念可轉化為 Fish Game 的「照準強化」機制：畫面上隨機出現照準圈（持續3～5秒），如果玩家在照準圈消失前擊殺圈內的魚，獲得倍率獎勵（圈越小 → 倍率越高）。這增加了「瞄準精度」的技術要素，也創造了「照準圈出現在高價值魚身上！快打！」的刺激時刻。多個照準圈同時出現時，需要快速判斷打哪個CP值最高。
+
+  **舉例：** 場上游著各種魚，突然出現3個照準圈 — 一個大圈（×2）在一群小魚上，一個中圈（×5）在一隻中型魚上，一個小圈（×10）精準套在一隻稀有魚的頭部。玩家只有4秒決定！選擇瞄準小圈的稀有魚 — 射擊！命中！「PRECISION KILL! ×10!」稀有魚本身的倍率 ×10 再 ×10 = 100倍獎金！如果手抖miss了...照準圈消失，機會不再。這就是「狙擊的一瞬」在 Fish Game 中的體現。
+
+- **デス・ガン討伐戰（Boss 三階段系統）**
+  3回クリア→デス・ガンバトル的結構可轉化為 Boss 的「三階段弱體化」系統：Boss 魚出場時有3層護盾，玩家需要先在限時內打掉3隻「護衛魚」（對應3次スナイパーチャンス成功），每打掉一隻護衛魚 Boss 就去掉一層護盾。3層護盾全部去掉後 Boss 進入「弱體化狀態」（對應デス・ガンバトル），此時攻擊 Boss 的傷害 ×5，而且 Boss 移動速度變慢。如果弱體化期間（約10秒）成功擊殺 Boss → 進入「フルダイブ Mode」（全場魚倍率 ×3 持續30秒）。
+
+  **舉例：** Boss「デス・ガン」出現在場中央，被3層紫色護盾包圍（完全無敵）。同時3隻護衛魚從三個方向游出。玩家集中火力打右邊的護衛魚 — 擊殺！「SHIELD DOWN 1/3」。其他玩家也在打 — 第2隻倒了！「SHIELD DOWN 2/3」。最後一隻！全場火力集中...擊殺！「ALL SHIELDS DOWN! WEAKNESS EXPOSED!」Boss 護盾碎裂，開始緩慢移動且發出紅光。全場玩家瘋狂射擊 Boss — 10秒內成功擊殺！「FULL DIVE MODE ACTIVATED!」全場進入30秒的超級狂歡模式。
+
+**機率設計要點套用：**
+
+以下為轉用示範，非原機規格，尚未校準；各玩法分開示例，不預設全部疊加。
+
+**照準圈瞄準系統**
+
+規格與機率：每次開圈以60%大圈×2、30%中圈×5、10%小圈×10，持續4秒；圈內目標有效命中捕獲率示例20%／8%／4%。只在捕獲時乘獎。每場免費20秒、30發，每4秒開一次圈、最多5次；各圈一個目標，本例用大圈基本2分、中圈5分、小圈10分。每發先判有效命中80%／未命中20%，有效命中後才用20%／8%／4%捕獲率，未捕獲不發獎。捕獲即移除該目標，不同圈不疊乘；本期開圈數是規格，非保證捕獲數。結束收回免費彈。
+
+**例子：** 小圈魚基本獎10分，4秒內捕獲就拿100分；僅命中未捕獲不發。
+
+**デス・ガン討伐戰（Boss 三階段系統）**
+
+規格與機率：3隻護衛各每次有效命中20%捕獲；集3隻後Boss弱化10秒，HP100、命中原10傷在弱化×5，示例有效命中80%。擊殺必開30秒全場獎×3。單人示例總活動60秒、120免費彈；前20秒捕獲3護衛，每隻成功獎2分、未捕獲80%無獎，未集滿則活動結束。集滿立刻開10秒Boss弱化：每發80%有效命中、20%無傷，兩次有效命中打完HP100給50分並開30秒全場獎×3（受總60秒限制）；Boss失敗就結束。強化場普通魚HP20、每有效命中10傷、基獎2分再×3＝6分，每發仍耗1，所有期共用120發，先耗盡即停，餘彈結束收回。
+
+**例子：** 弱化後兩次有效命中各50傷即擊殺；不再於擊殺後抽是否開強化場。
+
+---
+
+## 4. 後續注目機種與11月底待補資料
+
+| 對象 | 本次已見資訊 | 下一步研究 |
+|---|---|---|
+| L ソードアート・オンライン オルタナティブ ガンゲイル・オンライン（京楽） | 11/26人氣第5，DMM 5073 | 另讀原機流程，不沿用本期6月SAOⅡ的3.6／7.2規格 |
+| スマスロ 獣王 | 11/26人氣第6；10月已有分析 | 比較目前倒數與後續ストック如何分開顯示 |
+| 11月完整月間稼動／勝率 | 尚未取得完整月份實績 | 月底後核實月份與平台口徑再補 |
+
+來源：[DMM人氣頁](https://p-town.dmm.com/machines/popularity/slot)。本節列研究追蹤對象，不預填未核實的12月新台日期或導入台數。
+
+## 5. 中心思想比較與轉用優先方向
+
+| 機種 | 玩家可辨認的期待 | Slot轉用方向 | Fish轉用方向 | 設計時先釐清 |
+|---|---|---|---|---|
+| ゴジラ対エヴァンゲリオン2 | 先有底獎，再追多關放大 | 同份加轉放大、不同長度挑戰 | 既得箱升級、小獎後Boss券 | 失敗保留什麼，倍率套用哪一份 |
+| 東京喰種 | 累積後短時變身 | 覺醒5轉、Wild強化 | 能量滿後15秒穿透 | 計數如何累積、何時清空 |
+| リコリス | 得短獎包再挑戰、累積取上位資格 | 獎包鏈、集點後CZ | 雙角色、咖啡豆兌換 | 資格不等於通過，Buff怎麼消耗資源 |
+| SAOⅡ | 特定圈位與跨輪進度 | 圈位額外獎、三格任務 | 照準圈、護衛弱化Boss | 盤面與任務一致、保存期限、捕獲才發獎 |
+
+**建議先做的構想：** 哥吉拉對EVA 2的「保留基礎獎、挑戰同份放大」可先做單次流程原型；東京喰種的固定5轉強化則適合確認狀態切換介面。這是實作順序建議，並非已驗證留存或整體回報。
+
+## 補充：パチスロ ↔ Slot Game ↔ Fish Game 設計概念對照
+
+| 原機概念 | Slot對應 | Fish對應 |
+|---|---|---|
+| Bonus後不同挑戰長度 | 小獎後給3／5次突破機會 | 捕獲小獎後給不同張數Boss券 |
+| 分關挑戰放大同份上乘 | 先保留2轉，全過改20轉 | 先保留10倍箱，全過改100倍 |
+| 差枚或遊戲數管理 | 明確顯示可用回合／結束條件 | 明確顯示剩餘彈與時間 |
+| 集點MAX取得上位CZ | 滿格才開一次成功／失敗判定 | 集資源後兌換，或另開升級挑戰，兩者分開 |
+| 位置成立恩惠 | 圈位符號與額外獎一起生成 | 圈內捕獲才乘獎，只有命中不算捕獲 |
+
+資料整理、編修與新機流程／設定圖閱讀：2026/11/26；重複機種的原玩法及舉例沿用所附歷月報告，補充轉用規格。圖片來源為各DMM機種頁，僅作研究引用。未聲稱實玩、還原未公開原機機率或完成整體RTP校準。
+
+</script>
+<script>
+const content = document.getElementById('content');
+const toc = document.getElementById('toc');
+const btnToc = document.getElementById('btn-toc');
+const btnTop = document.getElementById('btn-top');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+
+function buildTOC() {
+  const headings = content.querySelectorAll('h1,h2,h3');
+  if (!headings.length) { toc.style.display = 'none'; return; }
+  let s = '<h3>目次</h3>';
+  headings.forEach((el, i) => {
+    const id = 'h-' + i; el.id = id;
+    const lv = el.tagName.toLowerCase();
+    const t = el.textContent.length > 35 ? el.textContent.slice(0, 35) + '...' : el.textContent;
+    s += '<a href="#' + id + '" class="toc-' + lv + '">' + t + '</a>';
+  });
+  toc.innerHTML = s;
+}
+
+function wrapAnalysisSections() {
+  const paragraphs = content.querySelectorAll('p');
+  paragraphs.forEach(p => {
+    const strong = p.querySelector('strong');
+    if (!strong) return;
+    const text = strong.textContent;
+    let className = null;
+    if (text.includes('Slot Game 轉用分析')) className = 'slot-analysis';
+    else if (text.includes('Fish Game 轉用分析')) className = 'fish-analysis';
+    if (!className) return;
+    const wrapper = document.createElement('div');
+    wrapper.className = className;
+    let sibling = p.nextElementSibling;
+    const collected = [];
+    while (sibling && !['H2','H3','HR'].includes(sibling.tagName) && !sibling.querySelector('strong[class]')) {
+      const strongInside = sibling.querySelector('strong');
+      if (strongInside && (strongInside.textContent.includes('Slot Game 轉用分析') || strongInside.textContent.includes('Fish Game 轉用分析'))) break;
+      collected.push(sibling);
+      sibling = sibling.nextElementSibling;
+    }
+    p.parentNode.insertBefore(wrapper, p);
+    wrapper.appendChild(p);
+    collected.forEach(el => wrapper.appendChild(el));
+  });
+}
+
+function wrapExamples() {
+  content.querySelectorAll('strong').forEach(strong => {
+    if (!strong.textContent.includes('舉例')) return;
+    const p = strong.closest('p');
+    if (!p || p.closest('.example-block')) return;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'example-block';
+    p.parentNode.insertBefore(wrapper, p);
+    wrapper.appendChild(p);
+  });
+}
+
+function render() {
+  const mdEl = document.getElementById('report-md');
+  if (!mdEl) return;
+  let html = marked.parse(mdEl.textContent);
+  content.innerHTML = html;
+  content.querySelectorAll('img').forEach(img => {
+    img.loading = 'lazy';
+    img.onerror = function() {
+      const e = document.createElement('span');
+      e.className = 'img-error';
+      e.textContent = '\u26A0 ' + img.getAttribute('src');
+      img.parentNode.insertBefore(e, img.nextSibling);
+      img.style.display = 'none';
+    };
+    img.onclick = () => { lightboxImg.src = img.src; lightbox.classList.add('active'); };
+  });
+  wrapAnalysisSections();
+  wrapExamples();
+  buildTOC();
+}
+
+btnToc.addEventListener('click', () => toc.classList.toggle('active'));
+lightbox.addEventListener('click', () => lightbox.classList.remove('active'));
+window.addEventListener('scroll', () => btnTop.classList.toggle('visible', window.scrollY > 400));
+btnTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+render();
+
+// Hash-based scroll: scroll to heading containing the hash text
+function scrollToHash() {
+  const hash = decodeURIComponent(window.location.hash.slice(1));
+  if (!hash) return;
+  const normalizedHash = hash.replace(/[\s\-]+/g, '');
+  const headings = content.querySelectorAll('h1,h2,h3');
+  for (const el of headings) {
+    const normalizedText = el.textContent.replace(/[\s\-]+/g, '');
+    if (normalizedText.includes(normalizedHash)) {
+      setTimeout(() => {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        el.style.transition = 'background 0.3s';
+        el.style.background = '#fff3cd';
+        setTimeout(() => { el.style.background = ''; }, 2000);
+      }, 300);
+      return;
+    }
+  }
+}
+scrollToHash();
+window.addEventListener('hashchange', scrollToHash);
+</script>
+</body>
+</html>
